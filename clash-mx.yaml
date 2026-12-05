@@ -35,6 +35,18 @@ proxies:
   type: socks5
   username: UBXich0K
   udp: true
+- name: 🇲🇽 MX-http 新
+  type: http
+  server: 103.88.234.239
+  port: 40011
+  udp: false
+- name: 🇲🇽 MX-socks5 新
+  type: socks5
+  server: 144.225.47.82
+  port: 42000
+  username: Tek2x6av
+  password: DJy1T0dt
+  udp: true
 proxy-groups:
 - name: 墨西哥
   type: select
@@ -42,5 +54,7 @@ proxy-groups:
   - 🇲🇽 墨西哥
   - 🇲🇽MX_1|73KB/s|R002-260618 [8153d1b7016b]
   - 🇲🇽MX_1|170KB/s|K001-260618 [2b33d64efd58]
+  - 🇲🇽 MX-http 新
+  - 🇲🇽 MX-socks5 新
 rules:
 - MATCH,墨西哥
