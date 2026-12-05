@@ -1,0 +1,46 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+- type: vmess
+  name: 🇲🇽 墨西哥
+  server: cindy50.ceoiii.com
+  port: 36801
+  uuid: a6ab6513-6ec3-327f-a068-b89fe72954b8
+  cipher: auto
+  alterId: 0
+  udp: true
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: ajax.microsoft.com
+- name: 🇲🇽MX_1|73KB/s|R002-260618 [8153d1b7016b]
+  password: sZnD8GTz
+  port: 42000
+  server: 144.225.47.106
+  sub_tag: R002-260618
+  type: socks5
+  username: DJy1T0dt
+  udp: true
+- name: 🇲🇽MX_1|170KB/s|K001-260618 [2b33d64efd58]
+  password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.87
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  type: socks5
+  username: UBXich0K
+  udp: true
+proxy-groups:
+- name: 墨西哥
+  type: select
+  proxies:
+  - 🇲🇽 墨西哥
+  - 🇲🇽MX_1|73KB/s|R002-260618 [8153d1b7016b]
+  - 🇲🇽MX_1|170KB/s|K001-260618 [2b33d64efd58]
+rules:
+- MATCH,墨西哥
