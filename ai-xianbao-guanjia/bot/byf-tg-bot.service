@@ -1,0 +1,15 @@
+[Unit]
+Description=BYF Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/byf-tg-bot
+ExecStart=/usr/bin/python3 /opt/byf-tg-bot/bot.py
+Restart=always
+RestartSec=5
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
