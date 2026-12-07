@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # BYF Telegram Bot v1
-# 功能: AI 聊天 (PackyCode GPT) + 视频下载 (X / YouTube / B站, 走 yt-dlp)
+# 功能: AI 聊天 (OpenRouter 免费模型) + 视频下载 (X / YouTube / B站, 走 yt-dlp)
 # 配置: 同目录 .env 文件, 内容:
 #   BOT_TOKEN=机器人Token(本人在服务器上填)
-#   PACKY_KEY=PackyCode令牌(本人在服务器上填)
+#   OPENROUTER_KEY=OpenRouter API key(免费模型, 不扣费, 本人在服务器上填)
 #   OWNER_ID=主人的Telegram数字ID(留空=设置模式, 机器人会把来访者ID报出来)
-#   MODEL=gpt-6.2-sol(可选)
+#   MODEL=nvidia/nemotron-3-ultra-550b-a55b:free(可选, :free 免费档; 也可写 openrouter/free 自动挑)
 import json
 import os
 import subprocess
@@ -32,11 +32,11 @@ def load_env():
 
 CFG = load_env()
 TOKEN = CFG.get("BOT_TOKEN", "")
-PACKY_KEY = CFG.get("PACKY_KEY", "")
+OPENROUTER_KEY = CFG.get("OPENROUTER_KEY", "")
 OWNER_ID = CFG.get("OWNER_ID", "")
-MODEL = CFG.get("MODEL", "gpt-6.2-sol")
+MODEL = CFG.get("MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free")
 API = "https://api.telegram.org/bot" + TOKEN
-PACKY_URL = "https://cf.api.fan/v1/chat/completions"
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 VIDEO_HOSTS = ("x.com", "twitter.com", "youtube.com", "youtu.be",
                "bilibili.com", "b23.tv", "instagram.com", "tiktok.com")
 
@@ -80,9 +80,9 @@ def ask_ai(chat_id, user_text):
     payload = {"model": MODEL,
                "messages": [{"role": "system",
                              "content": "你是一个在 Telegram 里陪聊的 AI 助手, 回答简洁、说人话。"}] + hist}
-    req = urllib.request.Request(PACKY_URL, data=json.dumps(payload).encode(), headers={
+    req = urllib.request.Request(OPENROUTER_URL, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json",
-        "Authorization": "Bearer " + PACKY_KEY})
+        "Authorization": "Bearer " + OPENROUTER_KEY})
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.loads(r.read().decode())
     reply = data["choices"][0]["message"]["content"]
